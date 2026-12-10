@@ -1,0 +1,12 @@
+from app import db
+
+
+class Board(db.Model):
+    __tablename__ = "board"
+
+    board_id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100), nullable=False)
+    owner = db.Column(db.String(100), nullable=False)
+
+    # One board can have many cards
+    cards = db.relationship("Card", back_populates="board")
