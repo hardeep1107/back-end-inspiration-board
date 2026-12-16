@@ -1,12 +1,16 @@
+
 from flask import Flask
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 import os
-# Import models, blueprints, and anything else needed to set up the app or database
+from dotenv import load_dotenv
+
+load_dotenv()
 
 db = SQLAlchemy()
 migrate = Migrate()
+
 
 def create_app(config=None):
     app = Flask(__name__)
@@ -17,15 +21,17 @@ def create_app(config=None):
     if config:
         app.config.update(config)
 
-    # Initialize app with SQLAlchemy db and Migrate
+    # Initialize database and migrations
     db.init_app(app)
     migrate.init_app(app, db)
 
-    # Import models so Flask-Migrate can detect them
-    # Importing Board and Card registers their table definitions with SQLAlchemy's metadata.
+    # Import models
     from app.models import Board, Card
 
-    # Register Blueprints 
+    # Register Blueprints
+    from app.routes.cards import cards_bp
+    app.register_blueprint(cards_bp)
 
     CORS(app)
+
     return app
