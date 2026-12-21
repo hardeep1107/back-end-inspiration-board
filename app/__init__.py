@@ -26,6 +26,8 @@ def create_app(config=None):
     from app.models import Board, Card
 
     # Register Blueprints 
+    from app.routes.board_routes import bp as boards_bp
+    app.register_blueprint(boards_bp)
 
     CORS(app)
     return app

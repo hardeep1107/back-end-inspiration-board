@@ -10,3 +10,10 @@ class Board(db.Model):
 
     # One board can have many cards
     cards = db.relationship("Card", back_populates="board")
+
+    def to_dict(self):
+        return {
+            "board_id": self.board_id,
+            "title": self.title,
+            "owner": self.owner
+        }
