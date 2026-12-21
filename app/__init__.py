@@ -28,6 +28,9 @@ def create_app(config=None):
     # Import models
     from app.models import Board, Card
 
+    # Register Blueprints 
+    from app.routes.board_routes import bp as boards_bp
+    app.register_blueprint(boards_bp)
     # Register Blueprints
     from app.routes.cards import cards_bp
     app.register_blueprint(cards_bp)
