@@ -178,7 +178,7 @@ def test_like_card(client, app):
 
     data = response.get_json()
 
-    assert data["id"] == card_id
+    assert data["card_id"] == card_id
     assert data["likes_count"] == 1
     assert data["message"] == "Card to like"
     assert data["board_id"] == board_id

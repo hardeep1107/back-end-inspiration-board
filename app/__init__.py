@@ -1,4 +1,3 @@
-
 from flask import Flask
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
@@ -32,7 +31,7 @@ def create_app(config=None):
     from app.routes.board_routes import bp as boards_bp
     app.register_blueprint(boards_bp)
     # Register Blueprints
-    from app.routes.cards import cards_bp
+    from app.routes.cards_routes import cards_bp
     app.register_blueprint(cards_bp)
 
     CORS(app)
