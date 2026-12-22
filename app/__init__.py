@@ -15,7 +15,11 @@ def create_app(config=None):
     app = Flask(__name__)
 
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('SQLALCHEMY_DATABASE_URI')
+    
+    database_url = os.environ.get('SQLALCHEMY_DATABASE_URI')
+    if not database_url:
+        raise RuntimeError("SQLALCHEMY_DATABASE_URI environment variable is missing.")
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_url
 
     if config:
         app.config.update(config)
